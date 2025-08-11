@@ -1,5 +1,5 @@
 import { NextSeo } from 'next-seo';
-import Layout from '../../components/Layout';
+import Layout from '../../../components/Layout';
 import { useEffect } from 'react';
 
 export default function YanmisAracAlan() {
@@ -127,7 +127,7 @@ export default function YanmisAracAlan() {
                   <h1 className="text-4xl md:text-5xl font-bold mb-4">
                     Marmara Bölgesi <span className="text-yellow-300">Yanmış Araç Alan</span> Uzman Firma
                   </h1>
-                  <p className="text-xl mb-6 text-orange-100">
+                  <p className="text-xl mb-6 text-brand-100">
                     Yangın hasarlı aracınızı en uygun fiyatla alıyoruz. 30 dakikada ekspertiz, 
                     anında nakit ödeme, ücretsiz çekici hizmeti.
                   </p>
@@ -170,10 +170,10 @@ export default function YanmisAracAlan() {
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <div className="bg-white p-6 rounded-lg shadow-lg">
-                  <div className="w-16 h-16 bg-orange-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <div className="w-16 h-16 bg-brand-600 rounded-full flex items-center justify-center mx-auto mb-4">
                     <span className="text-2xl">🔥</span>
                   </div>
-                  <h3 className="text-xl font-semibold mb-4 text-orange-600">Kısmi Yangın Hasarı</h3>
+                  <h3 className="text-xl font-semibold mb-4 text-brand-600">Kısmi Yangın Hasarı</h3>
                   <ul className="text-gray-600 space-y-2">
                     <li>• Motor bölümü yangın hasarı</li>
                     <li>• Elektrik yangını</li>
@@ -183,10 +183,10 @@ export default function YanmisAracAlan() {
                   </ul>
                 </div>
                 <div className="bg-white p-6 rounded-lg shadow-lg">
-                  <div className="w-16 h-16 bg-orange-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <div className="w-16 h-16 bg-brand-600 rounded-full flex items-center justify-center mx-auto mb-4">
                     <span className="text-2xl">🚗</span>
                   </div>
-                  <h3 className="text-xl font-semibold mb-4 text-orange-600">Tam Yangın Hasarı</h3>
+                  <h3 className="text-xl font-semibold mb-4 text-brand-600">Tam Yangın Hasarı</h3>
                   <ul className="text-gray-600 space-y-2">
                     <li>• Komple yanmış araçlar</li>
                     <li>• İskelet kalmış araçlar</li>
@@ -196,10 +196,10 @@ export default function YanmisAracAlan() {
                   </ul>
                 </div>
                 <div className="bg-white p-6 rounded-lg shadow-lg">
-                  <div className="w-16 h-16 bg-orange-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <div className="w-16 h-16 bg-brand-600 rounded-full flex items-center justify-center mx-auto mb-4">
                     <span className="text-2xl">💨</span>
                   </div>
-                  <h3 className="text-xl font-semibold mb-4 text-orange-600">İs ve Duman Hasarı</h3>
+                  <h3 className="text-xl font-semibold mb-4 text-brand-600">İs ve Duman Hasarı</h3>
                   <ul className="text-gray-600 space-y-2">
                     <li>• İs hasarı bulunan araçlar</li>
                     <li>• Duman hasarı geçiren</li>
@@ -220,7 +220,7 @@ export default function YanmisAracAlan() {
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <div className="bg-gray-50 p-6 rounded-lg text-center">
-                  <div className="w-16 h-16 bg-orange-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <div className="w-16 h-16 bg-brand-600 rounded-full flex items-center justify-center mx-auto mb-4">
                     <span className="text-2xl">🏆</span>
                   </div>
                   <h3 className="text-xl font-semibold mb-4">Yangın Hasarı Uzmanı</h3>
@@ -230,7 +230,7 @@ export default function YanmisAracAlan() {
                   </p>
                 </div>
                 <div className="bg-gray-50 p-6 rounded-lg text-center">
-                  <div className="w-16 h-16 bg-orange-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <div className="w-16 h-16 bg-brand-600 rounded-full flex items-center justify-center mx-auto mb-4">
                     <span className="text-2xl">🚛</span>
                   </div>
                   <h3 className="text-xl font-semibold mb-4">Özel Çekici Hizmeti</h3>
@@ -240,7 +240,7 @@ export default function YanmisAracAlan() {
                   </p>
                 </div>
                 <div className="bg-gray-50 p-6 rounded-lg text-center">
-                  <div className="w-16 h-16 bg-orange-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <div className="w-16 h-16 bg-brand-600 rounded-full flex items-center justify-center mx-auto mb-4">
                     <span className="text-2xl">💰</span>
                   </div>
                   <h3 className="text-xl font-semibold mb-4">Anında Nakit Ödeme</h3>
@@ -267,54 +267,54 @@ export default function YanmisAracAlan() {
                   </p>
                   <ul className="space-y-3 text-gray-600">
                     <li className="flex items-start">
-                      <span className="text-orange-600 mr-2 mt-1">•</span>
+                      <span className="text-brand-600 mr-2 mt-1">•</span>
                       <span>Yangın hasarının boyutu ve etki alanı</span>
                     </li>
                     <li className="flex items-start">
-                      <span className="text-orange-600 mr-2 mt-1">•</span>
+                      <span className="text-brand-600 mr-2 mt-1">•</span>
                       <span>Motor ve şanzıman durumu değerlendirmesi</span>
                     </li>
                     <li className="flex items-start">
-                      <span className="text-orange-600 mr-2 mt-1">•</span>
+                      <span className="text-brand-600 mr-2 mt-1">•</span>
                       <span>Elektrik sistemi ve kablolama durumu</span>
                     </li>
                     <li className="flex items-start">
-                      <span className="text-orange-600 mr-2 mt-1">•</span>
+                      <span className="text-brand-600 mr-2 mt-1">•</span>
                       <span>Kasa ve şase yapısal hasarları</span>
                     </li>
                     <li className="flex items-start">
-                      <span className="text-orange-600 mr-2 mt-1">•</span>
+                      <span className="text-brand-600 mr-2 mt-1">•</span>
                       <span>Kullanılabilir parça ve aksam durumu</span>
                     </li>
                     <li className="flex items-start">
-                      <span className="text-orange-600 mr-2 mt-1">•</span>
+                      <span className="text-brand-600 mr-2 mt-1">•</span>
                       <span>Hurda metal değeri hesaplaması</span>
                     </li>
                   </ul>
                 </div>
                 <div className="bg-orange-50 p-8 rounded-lg">
-                  <h3 className="text-2xl font-bold text-orange-600 mb-6">Yangın Ekspertiz Süreci</h3>
+                  <h3 className="text-2xl font-bold text-brand-600 mb-6">Yangın Ekspertiz Süreci</h3>
                   <div className="space-y-4">
                     <div className="flex items-center">
-                      <div className="w-8 h-8 bg-orange-600 text-white rounded-full flex items-center justify-center mr-4">
+                      <div className="w-8 h-8 bg-brand-600 text-white rounded-full flex items-center justify-center mr-4">
                         <span className="text-sm font-bold">1</span>
                       </div>
                       <span>Telefon ile yangın hasarı bilgilerini alıyoruz</span>
                     </div>
                     <div className="flex items-center">
-                      <div className="w-8 h-8 bg-orange-600 text-white rounded-full flex items-center justify-center mr-4">
+                      <div className="w-8 h-8 bg-brand-600 text-white rounded-full flex items-center justify-center mr-4">
                         <span className="text-sm font-bold">2</span>
                       </div>
                       <span>Yerimizde veya yerinde ekspertiz yapıyoruz</span>
                     </div>
                     <div className="flex items-center">
-                      <div className="w-8 h-8 bg-orange-600 text-white rounded-full flex items-center justify-center mr-4">
+                      <div className="w-8 h-8 bg-brand-600 text-white rounded-full flex items-center justify-center mr-4">
                         <span className="text-sm font-bold">3</span>
                       </div>
                       <span>30 dakikada detaylı değerlendirme tamamlanıyor</span>
                     </div>
                     <div className="flex items-center">
-                      <div className="w-8 h-8 bg-orange-600 text-white rounded-full flex items-center justify-center mr-4">
+                      <div className="w-8 h-8 bg-brand-600 text-white rounded-full flex items-center justify-center mr-4">
                         <span className="text-sm font-bold">4</span>
                       </div>
                       <span>Anında nakit teklif ve ödeme yapıyoruz</span>
@@ -333,7 +333,7 @@ export default function YanmisAracAlan() {
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="bg-gray-50 p-8 rounded-lg">
-                  <h3 className="text-2xl font-semibold mb-6 text-orange-600">İstanbul Yanmış Araç Alan</h3>
+                  <h3 className="text-2xl font-semibold mb-6 text-brand-600">İstanbul Yanmış Araç Alan</h3>
                   <p className="text-gray-600 mb-4">
                     İstanbul'un tüm ilçelerinde yangın hasarlı araç alım hizmeti veriyoruz. 
                     Avrupa ve Anadolu yakasında 7/24 acil çekici hizmeti ile yanmış aracınızı alıyoruz.
@@ -365,30 +365,30 @@ export default function YanmisAracAlan() {
                 </div>
                 
                 <div className="bg-gray-50 p-8 rounded-lg">
-                  <h3 className="text-2xl font-semibold mb-6 text-orange-600">Diğer Marmara Şehirleri</h3>
+                  <h3 className="text-2xl font-semibold mb-6 text-brand-600">Diğer Marmara Şehirleri</h3>
                   <p className="text-gray-600 mb-4">
                     Bursa, Kocaeli, Sakarya, Balıkesir ve Tekirdağ illerinde de 
                     yangın hasarlı araç alım hizmetimiz bulunmaktadır.
                   </p>
                   <div className="space-y-4 text-sm text-gray-600">
                     <div>
-                      <h4 className="font-semibold text-orange-600">Bursa Yanmış Araç:</h4>
+                      <h4 className="font-semibold text-brand-600">Bursa Yanmış Araç:</h4>
                       <p>Osmangazi, Nilüfer, Yıldırım, Gemlik, İnegöl yangın hasarlı araç alım</p>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-orange-600">Kocaeli Yanmış Araç:</h4>
+                      <h4 className="font-semibold text-brand-600">Kocaeli Yanmış Araç:</h4>
                       <p>İzmit, Gebze, Derince, Körfez, Başiskele yangın hasarlı araç alım</p>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-orange-600">Sakarya Yanmış Araç:</h4>
+                      <h4 className="font-semibold text-brand-600">Sakarya Yanmış Araç:</h4>
                       <p>Adapazarı, Serdivan, Arifiye, Ferizli yangın hasarlı araç alım</p>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-orange-600">Balıkesir Yanmış Araç:</h4>
+                      <h4 className="font-semibold text-brand-600">Balıkesir Yanmış Araç:</h4>
                       <p>Merkez, Bandırma, Edremit, Ayvalık yangın hasarlı araç alım</p>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-orange-600">Tekirdağ Yanmış Araç:</h4>
+                      <h4 className="font-semibold text-brand-600">Tekirdağ Yanmış Araç:</h4>
                       <p>Süleymanpaşa, Çorlu, Çerkezköy, Malkara yangın hasarlı araç alım</p>
                     </div>
                   </div>
@@ -405,7 +405,7 @@ export default function YanmisAracAlan() {
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <div className="bg-white p-6 rounded-lg shadow">
-                  <h3 className="text-xl font-semibold mb-4 text-orange-600">Kasko Yangın Hasarı</h3>
+                  <h3 className="text-xl font-semibold mb-4 text-brand-600">Kasko Yangın Hasarı</h3>
                   <ul className="text-gray-600 space-y-2">
                     <li>• Kasko poliçesi evrak işlemleri</li>
                     <li>• Sigorta şirketi ile koordinasyon</li>
@@ -414,7 +414,7 @@ export default function YanmisAracAlan() {
                   </ul>
                 </div>
                 <div className="bg-white p-6 rounded-lg shadow">
-                  <h3 className="text-xl font-semibold mb-4 text-orange-600">Yangın Raporu</h3>
+                  <h3 className="text-xl font-semibold mb-4 text-brand-600">Yangın Raporu</h3>
                   <ul className="text-gray-600 space-y-2">
                     <li>• İtfaiye yangın raporu</li>
                     <li>• Polis tutanak desteği</li>
@@ -423,7 +423,7 @@ export default function YanmisAracAlan() {
                   </ul>
                 </div>
                 <div className="bg-white p-6 rounded-lg shadow">
-                  <h3 className="text-xl font-semibold mb-4 text-orange-600">Devir İşlemleri</h3>
+                  <h3 className="text-xl font-semibold mb-4 text-brand-600">Devir İşlemleri</h3>
                   <ul className="text-gray-600 space-y-2">
                     <li>• Noter onaylı satış belgesi</li>
                     <li>• Trafik tescil işlemleri</li>
@@ -497,13 +497,13 @@ export default function YanmisAracAlan() {
               <h2 className="text-3xl font-bold text-white mb-4">
                 Yanmış Aracınızı Hemen Değerlendirin
               </h2>
-              <p className="text-orange-100 mb-8 text-lg">
+              <p className="text-brand-100 mb-8 text-lg">
                 Marmara bölgesinde en uygun fiyatla yangın hasarlı araç alım garantisi
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <button 
                   onClick={() => window.gtag?.('event', 'phone_call', { event_category: 'Yanmış Araç CTA' })}
-                  className="bg-white text-orange-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
+                  className="bg-white text-brand-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
                 >
                   📞 Hemen Ara: 0533 123 4567
                 </button>

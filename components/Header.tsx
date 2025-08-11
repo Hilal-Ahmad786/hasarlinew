@@ -1,299 +1,269 @@
-import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { useRouter } from 'next/router';
-import { conversions } from '../lib/gtag';
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import WhatsAppIcon from "./icons/WhatsApp";
+import PhoneIcon from "./icons/Phone";
+import { FaBars, FaTimes, FaChevronDown } from "react-icons/fa";
 
-const Header: React.FC = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const router = useRouter();
+export default function Header() {
+  const PHONE = "0536 929 86 06";
+  const WA = "https://wa.me/905369298606";
 
+  const [open, setOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [citiesOpen, setCitiesOpen] = useState(false);
+
+  // lock body scroll when mobile menu is open
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
+    if (open) {
+      const original = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      return () => { document.body.style.overflow = original; };
+    }
+  }, [open]);
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const NavDesktop = () => (
+    <nav className="hidden md:flex items-center gap-6">
+      <Link href="/" className="text-slate-700 hover:text-slate-900">Anasayfa</Link>
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
+      {/* Hizmetler */}
+      <details className="group relative">
+        <summary className="cursor-pointer list-none text-slate-700 hover:text-slate-900 flex items-center">
+          Hizmetler <span className="ml-1 transition group-open:rotate-180">▾</span>
+        </summary>
+        <div className="absolute left-0 mt-3 w-64 rounded-xl border border-slate-200 bg-white shadow-lg p-2">
+          {[
+            ["Kazalı Araç", "/hizmetler/kazali-arac-alan"],
+            ["Hasarlı Araç", "/hizmetler/hasarli-arac-alan"],
+            ["Pert Araç", "/hizmetler/pert-arac-alan"],
+            ["Motor Arızalı", "/hizmetler/motor-arali-arac-alan"],
+          ].map(([t, h]) => (
+            <Link key={h} href={h} className="block rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-50 hover:text-slate-900">
+              {t}
+            </Link>
+          ))}
+        </div>
+      </details>
 
-  const handlePhoneClick = () => {
-    conversions.PHONE_CALL();
-  };
+      {/* Şehirler */}
+      <details className="group relative">
+        <summary className="cursor-pointer list-none text-slate-700 hover:text-slate-900 flex items-center">
+          Şehirler <span className="ml-1 transition group-open:rotate-180">▾</span>
+        </summary>
+        <div className="absolute left-0 mt-3 w-[560px] max-h-[70vh] overflow-auto rounded-xl border border-slate-200 bg-white shadow-lg p-3 grid grid-cols-2">
+          {[
 
-  const isActivePage = (path: string) => {
-    if (path === '/' && router.pathname === '/') return true;
-    return router.pathname.startsWith(path) && path !== '/';
-  };
+    ["İstanbul","/istanbul"],
+    ["Bursa","/bursa"],
+    ["Kocaeli","/kocaeli"],
+    ["Sakarya","/sakarya"],
+    ["Yalova","/yalova"],
+    ["Balıkesir","/balikesir"],
+    ["Çanakkale","/canakkale"],
+    ["Tekirdağ","/tekirdag"],
+    ["Edirne","/edirne"],
+    ["Kırklareli","/kirklareli"],
+    ["Bilecik","/bilecik"],
+  
+  
+          ].map(([t, h]) => (
+            <Link key={h} href={h} className="block rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-slate-900">
+              {t}
+            </Link>
+          ))}
+        </div>
+      </details>
+
+      <Link href="/iletisim" className="text-slate-700 hover:text-slate-900">İletişim</Link>
+    </nav>
+  );
+
+  const Actions = () => (
+    <div className="flex items-center gap-2">
+      <a
+        href={`tel:+90${PHONE.replace(/\D/g, "")}`}
+        className="hidden sm:inline-flex items-center gap-2 rounded-xl px-3 py-2 text-slate-700 hover:bg-slate-100 border border-slate-200"
+        aria-label="Telefonla ara"
+      >
+        <PhoneIcon className="h-4 w-4" />
+        <span className="font-semibold">{PHONE}</span>
+      </a>
+
+      <a
+        href={WA}
+        className="inline-flex items-center gap-2 rounded-xl px-3 py-2 font-semibold text-white shadow-lg bg-[#25D366] hover:bg-[#128C7E] transition"
+        aria-label="WhatsApp ile yaz"
+      >
+        <WhatsAppIcon className="h-5 w-5 text-white" />
+        <span className="hidden sm:inline">WhatsApp</span>
+      </a>
+    </div>
+  );
 
   return (
     <>
-      {/* Notification bar */}
-      <div className="notification-bar">
-        7/24 Hizmet – Ücretsiz Ekspertiz!
-      </div>
-      
-      <header className={`site-header ${isScrolled ? 'scrolled' : ''}`}>
-        <div className="container">
-          
+      <header className="sticky top-0 z-50 backdrop-blur supports-[backdrop-filter]:bg-white/70 bg-white/90 border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           {/* Logo */}
-          <div className="logo">
-            <Link href="/">
-              <h1 className="site-title">HasarlıAraçAlan</h1>
+          <Link href="/" className="flex items-center gap-2 font-extrabold text-slate-900 hover:opacity-90">
+            <img src="/logo.svg" alt="Marmara PERT" className="h-7 w-7" />
+            <span>Marmara Hasarlı</span>
+          </Link>
+
+          {/* Desktop Nav */}
+          <NavDesktop />
+
+          {/* Desktop actions */}
+          <div className="hidden md:block">
+            <Actions />
+          </div>
+
+          {/* Mobile hamburger */}
+          <button
+            className="md:hidden inline-flex items-center justify-center rounded-lg p-2 text-slate-700 hover:bg-slate-100"
+            aria-label="Menüyü aç"
+            onClick={() => setOpen(true)}
+          >
+            <FaBars className="h-5 w-5" />
+          </button>
+        </div>
+      </header>
+
+      {/* Overlay */}
+      {open && (
+        <div
+          className="fixed inset-0 z-40 bg-black/40 md:hidden"
+          onClick={() => setOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* Mobile Sheet */}
+      <div
+        className={`fixed top-0 left-0 right-0 z-50 md:hidden transform transition-transform duration-200 ${open ? "translate-y-0" : "-translate-y-full"}`}
+        role="dialog"
+        aria-modal="true"
+      >
+        {/* Shell bar with close */}
+        <div className="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-2 font-extrabold text-slate-900">
+            <img src="/logo.svg" alt="Marmara PERT" className="h-7 w-7" />
+            <span>Marmara Hasarlı</span>
+          </Link>
+          <button
+            className="inline-flex items-center justify-center rounded-lg p-2 text-slate-700 hover:bg-slate-100"
+            aria-label="Menüyü kapat"
+            onClick={() => setOpen(false)}
+          >
+            <FaTimes className="h-5 w-5" />
+          </button>
+        </div>
+
+        {/* Panel */}
+        <div className="bg-white border-b border-slate-200 px-4 pb-6">
+          <div className="pt-3 flex flex-col gap-1">
+            <Link
+              href="/"
+              className="rounded-lg px-3 py-3 text-slate-700 hover:bg-slate-50"
+              onClick={() => setOpen(false)}
+            >
+              Anasayfa
+            </Link>
+
+            {/* Hizmetler (collapsible) */}
+            <button
+              className="w-full rounded-lg px-3 py-3 text-left text-slate-700 hover:bg-slate-50 flex items-center justify-between"
+              onClick={() => setServicesOpen((v) => !v)}
+              aria-expanded={servicesOpen}
+            >
+              <span>Hizmetler</span>
+              <FaChevronDown className={`h-4 w-4 transition ${servicesOpen ? "rotate-180" : ""}`} />
+            </button>
+            {servicesOpen && (
+              <div className="ml-2 pl-3 border-l border-slate-200">
+                {[
+                  ["Kazalı Araç", "/hizmetler/kazali-arac-alan"],
+                  ["Hasarlı Araç", "/hizmetler/hasarli-arac-alan"],
+                  ["Pert Araç", "/hizmetler/pert-arac-alan"],
+                  ["Motor Arızalı", "/hizmetler/motor-arali-arac-alan"],
+                ].map(([t, h]) => (
+                  <Link
+                    key={h}
+                    href={h}
+                    className="block rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-50"
+                    onClick={() => setOpen(false)}
+                  >
+                    {t}
+                  </Link>
+                ))}
+              </div>
+            )}
+
+            {/* Şehirler (collapsible) */}
+            <button
+              className="mt-1 w-full rounded-lg px-3 py-3 text-left text-slate-700 hover:bg-slate-50 flex items-center justify-between"
+              onClick={() => setCitiesOpen((v) => !v)}
+              aria-expanded={citiesOpen}
+            >
+              <span>Şehirler</span>
+              <FaChevronDown className={`h-4 w-4 transition ${citiesOpen ? "rotate-180" : ""}`} />
+            </button>
+            {citiesOpen && (
+              <div className="ml-2 pl-3 border-l border-slate-200">
+                {[
+                  ["İstanbul", "/istanbul"],
+                  ["Bursa", "/bursa"],
+                  ["Kocaeli", "/kocaeli"],
+                  ["Sakarya", "/sakarya"],
+                  ["Yalova", "/yalova"],
+                  ["Balıkesir", "/balikesir"],
+                  ["Çanakkale", "/canakkale"],
+                  ["Tekirdağ", "/tekirdag"],
+                  ["Edirne", "/edirne"],
+                  ["Kırklareli", "/kirklareli"],
+                  ["Bilecik", "/bilecik"],
+                ].map(([t, h]) => (
+                  <Link
+                    key={h}
+                    href={h}
+                    className="block rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-50"
+                    onClick={() => setOpen(false)}
+                  >
+                    {t}
+                  </Link>
+                ))}
+              </div>
+            )}
+
+            <Link
+              href="/iletisim"
+              className="mt-1 rounded-lg px-3 py-3 text-slate-700 hover:bg-slate-50"
+              onClick={() => setOpen(false)}
+            >
+              İletişim
             </Link>
           </div>
 
-          {/* Hamburger toggle */}
-          <button 
-            className={`hamburger ${isMenuOpen ? 'active' : ''}`}
-            id="hamburger" 
-            aria-label="Menüyü aç"
-            onClick={toggleMenu}
-          >
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-
-          {/* Navigation */}
-          <nav className={`site-nav ${isMenuOpen ? 'active' : ''}`} id="navbar">
-            <ul className="nav-list">
-              <li>
-                <Link href="/" className={isActivePage('/') ? 'active' : ''}>
-                  Anasayfa
-                </Link>
-              </li>
-              <li>
-                <Link href="/istanbul/" className={isActivePage('/istanbul') ? 'active' : ''}>
-                  İstanbul
-                </Link>
-              </li>
-              <li>
-                <Link href="/izmir/" className={isActivePage('/izmir') ? 'active' : ''}>
-                  İzmir
-                </Link>
-              </li>
-              <li>
-                <Link href="/antalya/" className={isActivePage('/antalya') ? 'active' : ''}>
-                  Antalya
-                </Link>
-              </li>
-              <li>
-                <a href="#iletisim">İletişim</a>
-              </li>
-            </ul>
-
-            {/* Mobile-only CTA inside menu */}
-            <a 
-              href="tel:+905369298606" 
-              className="mobile-cta-button cta-button"
-              onClick={handlePhoneClick}
+          {/* Actions */}
+          <div className="mt-4 flex flex-col gap-2">
+            <a
+              href={`tel:+90${PHONE.replace(/\D/g, "")}`}
+              className="inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-slate-900 font-semibold bg-cyan-400 hover:bg-cyan-300"
+              onClick={() => setOpen(false)}
             >
-              📞 Hemen Ara
+              <PhoneIcon className="h-5 w-5" />
+              {PHONE}
             </a>
-          </nav>
-
-          {/* Desktop-only CTA */}
-          <a 
-            href="tel:+905369298606" 
-            className="cta-button desktop-cta"
-            onClick={handlePhoneClick}
-          >
-            📞 Hemen Ara
-          </a>
+            <a
+              href={WA}
+              className="inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 font-semibold text-white bg-[#25D366] hover:bg-[#128C7E]"
+              onClick={() => setOpen(false)}
+            >
+              <WhatsAppIcon className="h-5 w-5 text-white" />
+              WhatsApp
+            </a>
+          </div>
         </div>
-
-        <style jsx>{`
-          .notification-bar {
-            background: linear-gradient(135deg, #FF6B35, #F7931E);
-            color: white;
-            text-align: center;
-            padding: 8px 0;
-            font-weight: 600;
-            font-size: 14px;
-            position: relative;
-            z-index: 1001;
-          }
-
-          .site-header {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            transition: all 0.3s ease;
-            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
-          }
-
-          .site-header.scrolled {
-            background: rgba(255, 255, 255, 0.98);
-            box-shadow: 0 2px 30px rgba(0, 0, 0, 0.15);
-          }
-
-          .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 70px;
-          }
-
-          .logo .site-title {
-            font-size: 24px;
-            font-weight: 700;
-            background: linear-gradient(135deg, #FF6B35, #F7931E);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin: 0;
-            text-decoration: none;
-          }
-
-          .hamburger {
-            display: none;
-            flex-direction: column;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 5px;
-            z-index: 1002;
-          }
-
-          .hamburger span {
-            width: 25px;
-            height: 3px;
-            background: #333;
-            margin: 3px 0;
-            transition: 0.3s;
-            border-radius: 2px;
-          }
-
-          .hamburger.active span:nth-child(1) {
-            transform: rotate(-45deg) translate(-5px, 6px);
-          }
-
-          .hamburger.active span:nth-child(2) {
-            opacity: 0;
-          }
-
-          .hamburger.active span:nth-child(3) {
-            transform: rotate(45deg) translate(-5px, -6px);
-          }
-
-          .site-nav {
-            display: flex;
-            align-items: center;
-          }
-
-          .nav-list {
-            display: flex;
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            gap: 30px;
-          }
-
-          .nav-list a {
-            text-decoration: none;
-            color: #333;
-            font-weight: 500;
-            font-size: 16px;
-            transition: all 0.3s ease;
-            position: relative;
-            padding: 5px 0;
-          }
-
-          .nav-list a:hover,
-          .nav-list a.active {
-            color: #FF6B35;
-          }
-
-          .nav-list a.active::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: linear-gradient(90deg, #FF6B35, #F7931E);
-            border-radius: 1px;
-          }
-
-          .cta-button {
-            background: linear-gradient(135deg, #FF6B35, #F7931E);
-            color: white;
-            text-decoration: none;
-            padding: 12px 24px;
-            border-radius: 25px;
-            font-weight: 600;
-            font-size: 16px;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
-          }
-
-          .cta-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 25px rgba(255, 107, 53, 0.4);
-          }
-
-          .mobile-cta-button {
-            display: none;
-            margin-top: 20px;
-          }
-
-          @media (max-width: 768px) {
-            .hamburger {
-              display: flex;
-            }
-
-            .site-nav {
-              position: fixed;
-              top: 0;
-              right: -100%;
-              width: 280px;
-              height: 100vh;
-              background: white;
-              flex-direction: column;
-              justify-content: flex-start;
-              padding: 100px 30px 30px;
-              transition: right 0.3s ease;
-              box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
-            }
-
-            .site-nav.active {
-              right: 0;
-            }
-
-            .nav-list {
-              flex-direction: column;
-              gap: 20px;
-              width: 100%;
-            }
-
-            .nav-list a {
-              font-size: 18px;
-              padding: 10px 0;
-              border-bottom: 1px solid #eee;
-            }
-
-            .desktop-cta {
-              display: none;
-            }
-
-            .mobile-cta-button {
-              display: block;
-            }
-          }
-        `}</style>
-      </header>
+      </div>
     </>
   );
-};
-
-export default Header;
+}

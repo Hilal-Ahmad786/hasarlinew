@@ -1,8 +1,19 @@
-export const GA_TRACKING_ID = process.env.NEXT_PUBLIC_GA_ID || '';
-export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || '';
-export const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || '';
+// lib/gtag.ts
+export const GA_TRACKING_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-XXXXXXXXXX';
+export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || 'GTM-XXXXXXX';
 
-// Google Analytics pageview
+// Extend the Window interface to include gtag
+declare global {
+  interface Window {
+    gtag: (
+      command: string,
+      ...args: any[]
+    ) => void;
+    dataLayer: any[];
+  }
+}
+
+// Page view tracking
 export const pageview = (url: string) => {
   if (typeof window !== 'undefined' && window.gtag) {
     window.gtag('config', GA_TRACKING_ID, {
@@ -11,7 +22,7 @@ export const pageview = (url: string) => {
   }
 };
 
-// Google Analytics event tracking
+// Event tracking
 export const event = ({
   action,
   category,
@@ -32,76 +43,82 @@ export const event = ({
   }
 };
 
-// Conversion tracking for Google Ads
-export const trackConversion = (conversionId: string, conversionLabel: string, value?: number) => {
-  if (typeof window !== 'undefined' && window.gtag) {
-    window.gtag('event', 'conversion', {
-      send_to: `${conversionId}/${conversionLabel}`,
-      value: value || 1,
-      currency: 'TRY',
-    });
-  }
-};
-
-// Predefined conversion events
+// Conversion tracking functions
 export const conversions = {
   PHONE_CALL: () => {
-    event({
-      action: 'phone_call',
-      category: 'engagement',
-      label: 'header_phone_click',
-    });
-    
-    // Track as Google Ads conversion
-    trackConversion(GOOGLE_ADS_ID, 'phone_call_conversion');
+    if (typeof window !== 'undefined' && window.gtag) {
+      window.gtag('event', 'conversion', {
+        send_to: `${GA_TRACKING_ID}/phone_call`,
+        event_category: 'engagement',
+        event_label: 'Phone Call Click',
+      });
+    }
   },
   
   WHATSAPP_CLICK: () => {
-    event({
-      action: 'whatsapp_click',
-      category: 'engagement',
-      label: 'whatsapp_button',
-    });
-    
-    trackConversion(GOOGLE_ADS_ID, 'whatsapp_conversion');
+    if (typeof window !== 'undefined' && window.gtag) {
+      window.gtag('event', 'conversion', {
+        send_to: `${GA_TRACKING_ID}/whatsapp_click`,
+        event_category: 'engagement',
+        event_label: 'WhatsApp Click',
+      });
+    }
   },
   
-  FORM_SUBMIT: (formType: string) => {
-    event({
-      action: 'form_submit',
-      category: 'lead_generation',
-      label: formType,
-    });
-    
-    trackConversion(GOOGLE_ADS_ID, 'form_submit_conversion');
+  FORM_SUBMIT: () => {
+    if (typeof window !== 'undefined' && window.gtag) {
+      window.gtag('event', 'conversion', {
+        send_to: `${GA_TRACKING_ID}/form_submit`,
+        event_category: 'engagement',
+        event_label: 'Form Submission',
+      });
+    }
   },
   
-  PAGE_VIEW: (pageName: string) => {
-    event({
-      action: 'page_view',
-      category: 'engagement',
-      label: pageName,
-    });
+  PAGE_VIEW: (page_name: string) => {
+    if (typeof window !== 'undefined' && window.gtag) {
+      window.gtag('event', 'page_view', {
+        page_title: page_name,
+        page_location: window.location.href,
+        page_path: window.location.pathname,
+      });
+    }
   },
   
   SCROLL_DEPTH: (percentage: number) => {
-    event({
-      action: 'scroll',
-      category: 'engagement',
-      label: `${percentage}%`,
-      value: percentage,
+    if (typeof window !== 'undefined' && window.gtag) {
+      window.gtag('event', 'scroll', {
+        event_category: 'engagement',
+        event_label: `${percentage}%`,
+        value: percentage,
+      });
+    }
+  },
+};
+
+// Enhanced ecommerce tracking
+export const trackPurchase = (transactionData: {
+  transactionId: string;
+  transactionTotal: number;
+  transactionProducts: Array<{
+    name: string;
+    price: number;
+    quantity: number;
+  }>;
+}) => {
+  if (typeof window !== 'undefined' && window.gtag) {
+    window.gtag('event', 'purchase', {
+      transaction_id: transactionData.transactionId,
+      value: transactionData.transactionTotal,
+      currency: 'TRY',
+      items: transactionData.transactionProducts,
     });
   }
 };
 
-// Enhanced ecommerce tracking (for potential future use)
-export const trackPurchase = (transactionId: string, value: number, items: any[]) => {
+// Custom event helper
+export const trackCustomEvent = (eventName: string, parameters?: Record<string, any>) => {
   if (typeof window !== 'undefined' && window.gtag) {
-    window.gtag('event', 'purchase', {
-      transaction_id: transactionId,
-      value: value,
-      currency: 'TRY',
-      items: items,
-    });
+    window.gtag('event', eventName, parameters);
   }
 };
