@@ -8,45 +8,109 @@
   
   <!-- Homepage -->
   <url>
-    <loc>https://yoursite.com/</loc>
-    <lastmod>2025-01-01T00:00:00.000Z</lastmod>
+    <loc>https://marmarapert.com/</loc>
+    <lastmod>2025-01-15T00:00:00.000Z</lastmod>
     <priority>1.00</priority>
     <changefreq>weekly</changefreq>
   </url>
 
   <!-- City Pages -->
   <url>
-    <loc>https://yoursite.com/istanbul/</loc>
-    <lastmod>2025-01-01T00:00:00.000Z</lastmod>
+    <loc>https://marmarapert.com/istanbul/</loc>
+    <lastmod>2025-01-15T00:00:00.000Z</lastmod>
     <priority>0.90</priority>
     <changefreq>weekly</changefreq>
   </url>
 
   <url>
-    <loc>https://yoursite.com/izmir/</loc>
-    <lastmod>2025-01-01T00:00:00.000Z</lastmod>
+    <loc>https://marmarapert.com/bursa/</loc>
+    <lastmod>2025-01-15T00:00:00.000Z</lastmod>
     <priority>0.90</priority>
     <changefreq>weekly</changefreq>
   </url>
 
   <url>
-    <loc>https://yoursite.com/antalya/</loc>
-    <lastmod>2025-01-01T00:00:00.000Z</lastmod>
+    <loc>https://marmarapert.com/kocaeli/</loc>
+    <lastmod>2025-01-15T00:00:00.000Z</lastmod>
     <priority>0.90</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+
+  <url>
+    <loc>https://marmarapert.com/sakarya/</loc>
+    <lastmod>2025-01-15T00:00:00.000Z</lastmod>
+    <priority>0.90</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+
+  <url>
+    <loc>https://marmarapert.com/balikesir/</loc>
+    <lastmod>2025-01-15T00:00:00.000Z</lastmod>
+    <priority>0.90</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+
+  <url>
+    <loc>https://marmarapert.com/tekirdag/</loc>
+    <lastmod>2025-01-15T00:00:00.000Z</lastmod>
+    <priority>0.90</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+
+  <!-- Service Pages -->
+  <url>
+    <loc>https://marmarapert.com/hizmetler/hasarli-arac-alan/</loc>
+    <lastmod>2025-01-15T00:00:00.000Z</lastmod>
+    <priority>0.85</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+
+  <url>
+    <loc>https://marmarapert.com/hizmetler/kazali-arac-alan/</loc>
+    <lastmod>2025-01-15T00:00:00.000Z</lastmod>
+    <priority>0.85</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+
+  <url>
+    <loc>https://marmarapert.com/hizmetler/pert-arac-alan/</loc>
+    <lastmod>2025-01-15T00:00:00.000Z</lastmod>
+    <priority>0.85</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+
+  <url>
+    <loc>https://marmarapert.com/hizmetler/motor-arali-arac-alan/</loc>
+    <lastmod>2025-01-15T00:00:00.000Z</lastmod>
+    <priority>0.85</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+
+  <url>
+    <loc>https://marmarapert.com/hizmetler/yanmis-arac-alan/</loc>
+    <lastmod>2025-01-15T00:00:00.000Z</lastmod>
+    <priority>0.85</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+
+  <url>
+    <loc>https://marmarapert.com/hizmetler/hurda-arac-alan/</loc>
+    <lastmod>2025-01-15T00:00:00.000Z</lastmod>
+    <priority>0.85</priority>
     <changefreq>weekly</changefreq>
   </url>
 
   <!-- Legal Pages -->
   <url>
-    <loc>https://yoursite.com/kvkk/</loc>
-    <lastmod>2025-01-01T00:00:00.000Z</lastmod>
+    <loc>https://marmarapert.com/kvkk/</loc>
+    <lastmod>2025-01-15T00:00:00.000Z</lastmod>
     <priority>0.30</priority>
     <changefreq>yearly</changefreq>
   </url>
 
   <url>
-    <loc>https://yoursite.com/cookie/</loc>
-    <lastmod>2025-01-01T00:00:00.000Z</lastmod>
+    <loc>https://marmarapert.com/cookie/</loc>
+    <lastmod>2025-01-15T00:00:00.000Z</lastmod>
     <priority>0.30</priority>
     <changefreq>yearly</changefreq>
   </url>
