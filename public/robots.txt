@@ -1,0 +1,21 @@
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://yoursite.com/sitemap.xml
+
+# Disallow admin pages (if any)
+Disallow: /admin/
+Disallow: /_next/
+Disallow: /api/
+
+# Allow important pages
+Allow: /
+Allow: /istanbul/
+Allow: /izmir/
+Allow: /antalya/
+Allow: /kvkk/
+Allow: /cookie/
+
+# Crawl delay (optional)
+Crawl-delay: 1
