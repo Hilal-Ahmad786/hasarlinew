@@ -1,0 +1,62 @@
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://marmarapert.com/sitemap.xml
+
+# Allow important pages
+Allow: /
+Allow: /istanbul/
+Allow: /bursa/
+Allow: /kocaeli/
+Allow: /sakarya/
+Allow: /balikesir/
+Allow: /tekirdag/
+Allow: /hizmetler/hasarli-arac-alan/
+Allow: /hizmetler/kazali-arac-alan/
+Allow: /hizmetler/pert-arac-alan/
+Allow: /hizmetler/motor-arali-arac-alan/
+Allow: /hizmetler/yanmis-arac-alan/
+Allow: /hizmetler/hurda-arac-alan/
+Allow: /kvkk/
+Allow: /cookie/
+
+# Disallow admin and system pages
+Disallow: /admin/
+Disallow: /_next/
+Disallow: /api/
+Disallow: /.well-known/
+Disallow: /temp/
+Disallow: /backup/
+
+# Allow static assets
+Allow: /images/
+Allow: /favicon.ico
+Allow: /robots.txt
+Allow: /sitemap.xml
+
+# Crawl delay (optional - helps with server load)
+Crawl-delay: 1
+
+# Specific bot instructions
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Yandex
+Allow: /
+Crawl-delay: 2
+
+# Block aggressive crawlers
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
